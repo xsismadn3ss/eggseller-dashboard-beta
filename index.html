@@ -5,33 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EggSeller - Dashboard de Pedidos Sugeridos con IA</title>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        vitali: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
-                            accent: '#eab308',
-                            dark: '#0f172a'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind CSS (compiled via PostCSS) -->
+    <link rel="stylesheet" href="dist/output.css">
     
     <!-- Google Fonts Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,26 +19,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-        }
-        .dark .glass-panel {
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(12px);
-        }
-        @keyframes pulse-subtle {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-        .animate-pulse-subtle { animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-    </style>
+
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
@@ -744,6 +700,49 @@
             </div>
         </div>
     </div>
+
+    <!-- Suppress storage access errors from tracking prevention -->
+    <script>
+        (function() {
+            const originalError = window.error;
+            window.addEventListener('error', function(e) {
+                if (e.message && e.message.includes('storage')) {
+                    e.stopImmediatePropagation();
+                    return false;
+                }
+            }, true);
+
+            const origLocalStorage = Object.getOwnPropertyDescriptor(window, 'localStorage');
+            if (origLocalStorage && origLocalStorage.get) {
+                const safeGet = function() {
+                    try {
+                        return origLocalStorage.get.call(this);
+                    } catch (e) {
+                        return null;
+                    }
+                };
+                Object.defineProperty(window, 'localStorage', {
+                    ...origLocalStorage,
+                    get: safeGet
+                });
+            }
+
+            const origSessionStorage = Object.getOwnPropertyDescriptor(window, 'sessionStorage');
+            if (origSessionStorage && origSessionStorage.get) {
+                const safeGet = function() {
+                    try {
+                        return origSessionStorage.get.call(this);
+                    } catch (e) {
+                        return null;
+                    }
+                };
+                Object.defineProperty(window, 'sessionStorage', {
+                    ...origSessionStorage,
+                    get: safeGet
+                });
+            }
+        })();
+    </script>
 
     <!-- Application Logic Script -->
     <script>

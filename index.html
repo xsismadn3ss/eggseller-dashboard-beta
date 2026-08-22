@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vitali Avícola - Dashboard de Pedidos Sugeridos con IA</title>
+    <title>EggSeller - Dashboard de Pedidos Sugeridos con IA</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -74,16 +74,16 @@
             <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-green-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 font-bold text-xl">
-                        V
+                        E
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="font-bold text-lg leading-tight text-slate-900 dark:text-white">Vitali Avícola</h1>
+                            <h1 class="font-bold text-lg leading-tight text-slate-900 dark:text-white">EggSeller</h1>
                             <span class="px-2 py-0.5 text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 rounded-full border border-emerald-300 dark:border-emerald-800 flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> IA Pedidos v2.5 • Excel 2025
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> EggSeller v2.5 • Excel 2025
                             </span>
                         </div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Sistema Comercial de Pedidos Sugeridos Inteligentes</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Sistema Comercial de Pedidos Sugeridos Inteligentes • Vitali Avícola</p>
                     </div>
                 </div>
                 
@@ -1201,7 +1201,7 @@
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.setAttribute('download', 'Vitali_Avicola_Pedidos_Sugeridos_2025.csv');
+            link.setAttribute('download', 'EggSeller_Pedidos_Sugeridos_2025.csv');
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);

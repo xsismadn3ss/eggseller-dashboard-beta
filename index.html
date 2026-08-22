@@ -32,6 +32,7 @@
             }
         }
     </script>
+    
     <!-- Google Fonts Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,10 +67,10 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
-    <!-- Header -->
+    <!-- Navigation Header -->
     <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 lg:px-8 py-3 shadow-sm">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <!-- Brand & Title -->
+            <!-- Brand & Enterprise Title -->
             <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-green-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 font-bold text-xl">
@@ -79,14 +80,14 @@
                         <div class="flex items-center gap-2">
                             <h1 class="font-bold text-lg leading-tight text-slate-900 dark:text-white">Vitali Avícola</h1>
                             <span class="px-2 py-0.5 text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 rounded-full border border-emerald-300 dark:border-emerald-800 flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> IA Pedidos v2.5
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> IA Pedidos v2.5 • Excel 2025
                             </span>
                         </div>
                         <p class="text-xs text-slate-500 dark:text-slate-400">Sistema Comercial de Pedidos Sugeridos Inteligentes</p>
                     </div>
                 </div>
                 
-                <!-- Mobile Theme Toggle & Actions -->
+                <!-- Mobile Theme Toggle -->
                 <div class="flex items-center gap-2 md:hidden">
                     <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                         <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
@@ -95,18 +96,18 @@
                 </div>
             </div>
 
-            <!-- Header Quick Actions & Controls -->
+            <!-- Quick Action Toolbar -->
             <div class="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0 justify-end">
-                <button onclick="openModal('modalDataClassification')" class="text-xs font-medium px-3 py-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 border border-indigo-200 dark:border-indigo-800/50 flex items-center gap-1.5 transition whitespace-nowrap">
-                    <i data-lucide="database" class="w-3.5 h-3.5"></i> Clasificación de Datos
+                <button onclick="openModal('modalExcelSchema')" class="text-xs font-semibold px-3 py-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 border border-indigo-200 dark:border-indigo-800/60 flex items-center gap-1.5 transition whitespace-nowrap shadow-xs">
+                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i> Mapeo Headers Excel
                 </button>
                 
-                <button onclick="openModal('modalDecisionGuide')" class="text-xs font-medium px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900 border border-amber-200 dark:border-amber-800/50 flex items-center gap-1.5 transition whitespace-nowrap">
-                    <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> Guía de Decisiones
+                <button onclick="openModal('modalDecisionGuide')" class="text-xs font-semibold px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900 border border-amber-200 dark:border-amber-800/60 flex items-center gap-1.5 transition whitespace-nowrap shadow-xs">
+                    <i data-lucide="compass" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i> Guía de Decisiones
                 </button>
 
-                <button onclick="exportToExcel()" class="text-xs font-medium px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 flex items-center gap-1.5 transition whitespace-nowrap">
-                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar
+                <button onclick="exportToExcel()" class="text-xs font-semibold px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 flex items-center gap-1.5 transition whitespace-nowrap">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar CSV
                 </button>
 
                 <button onclick="toggleDarkMode()" class="hidden md:flex p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
@@ -117,34 +118,64 @@
         </div>
     </header>
 
-    <!-- Main Container -->
+    <!-- Main Workspace Container -->
     <main class="max-w-7xl mx-auto px-4 lg:px-8 py-6 space-y-6">
 
-        <!-- Filter Bar Section -->
+        <!-- Interactive Commercial AI Simulator Bar -->
+        <section class="bg-gradient-to-r from-emerald-900/90 via-slate-900 to-slate-900 text-white rounded-2xl p-4 shadow-md border border-emerald-800/50 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    <i data-lucide="sliders" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                        Simulador de Escenarios Comerciales en Tiempo Real
+                        <span class="text-[10px] bg-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-400/30 font-medium">Parámetros Dinámicos</span>
+                    </h3>
+                    <p class="text-xs text-slate-300">Ajusta el impacto del efecto quincena/promoción sobre la sugerencia base calculada de la IA</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 w-full md:w-auto justify-end text-xs">
+                <!-- Slider: Quincena/Festivo Boost -->
+                <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-2 rounded-xl border border-slate-700 w-full sm:w-auto">
+                    <span class="text-slate-300 font-medium whitespace-nowrap">Efecto Quincena:</span>
+                    <input type="range" id="simBoostRange" min="0" max="30" value="10" oninput="updateSimulationScenario()" class="w-24 accent-emerald-500 cursor-pointer">
+                    <span id="simBoostVal" class="font-bold text-emerald-400 w-8">+10%</span>
+                </div>
+
+                <!-- Toggle: Active Promotions -->
+                <button id="simPromoBtn" onclick="togglePromoScenario()" class="px-3 py-2 rounded-xl bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-semibold flex items-center gap-1.5 transition hover:bg-emerald-600/40">
+                    <i data-lucide="tag" class="w-3.5 h-3.5"></i> Promociones Activas: ON
+                </button>
+            </div>
+        </section>
+
+        <!-- Filter Bar Section (Directly mapped to Excel headers) -->
         <section class="bg-white dark:bg-slate-800/80 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60">
             <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-2">
                     <i data-lucide="filter" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
-                    <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-200 uppercase tracking-wider">Filtros Comerciales de Análisis</h2>
+                    <h2 class="text-sm font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">Filtros Comerciales de Análisis (Campos del Excel)</h2>
                 </div>
-                <button onclick="resetFilters()" class="text-xs text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 underline transition">
-                    Restablecer Filtros
+                <button onclick="resetFilters()" class="text-xs text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 underline transition flex items-center gap-1">
+                    <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Restablecer Filtros
                 </button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
-                <!-- Filter 1: Periodo -->
+                <!-- Filter 1: Periodo (Fecha_Pedido) -->
                 <div>
-                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Periodo Evaluado</label>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Periodo (Fecha_Pedido)</label>
                     <select id="filterPeriod" onchange="applyFilters()" class="w-full text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2.5 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
-                        <option value="all">Q1 2025 Complete (Ene-Mar)</option>
+                        <option value="all">Q1 2025 Completo (Ene-Mar)</option>
                         <option value="ene">Enero 2025</option>
                         <option value="feb">Febrero 2025</option>
                         <option value="mar" selected>Marzo 2025 (Semana Actual)</option>
                     </select>
                 </div>
 
-                <!-- Filter 2: Tipo de Cliente -->
+                <!-- Filter 2: Tipo de Cliente / Canal (Tipo_Cliente) -->
                 <div>
                     <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Tipo de Cliente (Canal)</label>
                     <select id="filterClientType" onchange="applyFilters()" class="w-full text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2.5 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
@@ -156,7 +187,7 @@
                     </select>
                 </div>
 
-                <!-- Filter 3: Categoría Producto -->
+                <!-- Filter 3: Categoría Producto (Categoria_Producto) -->
                 <div>
                     <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Categoría de Producto</label>
                     <select id="filterCategory" onchange="applyFilters()" class="w-full text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2.5 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
@@ -168,20 +199,20 @@
                     </select>
                 </div>
 
-                <!-- Filter 4: Estado de Riesgo -->
+                <!-- Filter 4: Estado de Riesgo (Stock_Cliente vs Demanda) -->
                 <div>
-                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nivel de Riesgo Inventario</label>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Estado de Inventario / Riesgo</label>
                     <select id="filterRisk" onchange="applyFilters()" class="w-full text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2.5 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
                         <option value="all">Todos los Estados</option>
-                        <option value="quiebre">Riesgo Quiebre de Stock (&lt;20%)</option>
-                        <option value="sobreinventario">Riesgo Sobreinventario (&gt;150%)</option>
-                        <option value="optimo">Nivel Óptimo</option>
+                        <option value="quiebre">Riesgo Quiebre (&lt; 2 días stock)</option>
+                        <option value="sobreinventario">Riesgo Sobreinventario (&gt; 10 días)</option>
+                        <option value="optimo">Nivel Óptimo (3-7 días)</option>
                     </select>
                 </div>
 
-                <!-- Filter 5: Búsqueda Libre -->
+                <!-- Filter 5: Búsqueda Libre (Nombre_Cliente / SKU / Nombre_Producto) -->
                 <div class="sm:col-span-2 lg:col-span-1">
-                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Buscar Cliente / SKU</label>
+                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Buscar Cliente / SKU / Producto</label>
                     <div class="relative">
                         <input type="text" id="filterSearch" oninput="applyFilters()" placeholder="Ej. La Torre, Pechuga..." class="w-full text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-2.5 pl-8 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
                         <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 top-3 text-slate-400"></i>
@@ -190,10 +221,10 @@
             </div>
         </section>
 
-        <!-- 5 KPI Indicators Section -->
+        <!-- 5 KPI Indicators Section (With Financial Metrics from Precio_Unitario_USD) -->
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             
-            <!-- KPI 1: Pedido Sugerido Total -->
+            <!-- KPI 1: Pedido Sugerido Total (Volumen & Valor USD) -->
             <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60 relative overflow-hidden group hover:border-emerald-500 transition duration-200">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Volumen Sugerido IA</span>
@@ -202,16 +233,16 @@
                     </span>
                 </div>
                 <div class="text-2xl font-extrabold text-slate-900 dark:text-white" id="kpiSuggestedVol">1,428.5 Ton</div>
-                <div class="flex items-center gap-1.5 mt-2 text-xs">
-                    <span class="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center">
-                        <i data-lucide="trending-up" class="w-3 h-3 mr-0.5"></i> +8.4%
+                <div class="flex items-center justify-between mt-2 text-xs">
+                    <span class="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center" id="kpiSuggestedValUSD">
+                        $4,120,400 USD
                     </span>
-                    <span class="text-slate-400">vs demanda real anterior</span>
+                    <span class="text-slate-400">+8.4% vs real</span>
                 </div>
                 <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-green-300"></div>
             </div>
 
-            <!-- KPI 2: Precisión del Modelo IA -->
+            <!-- KPI 2: Precisión del Modelo IA (MAPE) -->
             <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60 relative overflow-hidden group hover:border-blue-500 transition duration-200">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Precisión IA (MAPE)</span>
@@ -229,7 +260,7 @@
                 <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-400"></div>
             </div>
 
-            <!-- KPI 3: Riesgo Quiebre de Inventario -->
+            <!-- KPI 3: Alertas de Quiebre de Stock -->
             <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60 relative overflow-hidden group hover:border-red-500 transition duration-200">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Alertas Quiebre Stock</span>
@@ -238,14 +269,14 @@
                     </span>
                 </div>
                 <div class="text-2xl font-extrabold text-red-600 dark:text-red-400" id="kpiStockoutRisk">8 Clientes</div>
-                <div class="flex items-center gap-1.5 mt-2 text-xs">
-                    <span class="text-amber-600 dark:text-amber-400 font-semibold">12.4 Ton</span>
-                    <span class="text-slate-400">requieren reabastecimiento</span>
+                <div class="flex items-center justify-between mt-2 text-xs">
+                    <span class="text-red-500 font-semibold" id="kpiRevenueAtRisk">$42,500 en riesgo</span>
+                    <span class="text-slate-400">requiere reabasto</span>
                 </div>
                 <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-red-500 to-rose-400"></div>
             </div>
 
-            <!-- KPI 4: Sobreinventario Evitable -->
+            <!-- KPI 4: Sobreinventario Evitable y Mermas Evitadas -->
             <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60 relative overflow-hidden group hover:border-amber-500 transition duration-200">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Riesgo Sobreinventario</span>
@@ -254,37 +285,37 @@
                     </span>
                 </div>
                 <div class="text-2xl font-extrabold text-slate-900 dark:text-white" id="kpiOverstock">18.2 Ton</div>
-                <div class="flex items-center gap-1.5 mt-2 text-xs">
+                <div class="flex items-center justify-between mt-2 text-xs">
                     <span class="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center">
                         <i data-lucide="dollar-sign" class="w-3 h-3"></i> ~$38,500
                     </span>
-                    <span class="text-slate-400">costo merma evitado</span>
+                    <span class="text-slate-400">merma evitada</span>
                 </div>
                 <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 to-yellow-400"></div>
             </div>
 
-            <!-- KPI 5: Tasa de Aceptación Vendedor -->
+            <!-- KPI 5: Cumplimiento de Pedidos (Fill Rate) -->
             <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/60 relative overflow-hidden group hover:border-violet-500 transition duration-200">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Aceptación Comercial</span>
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Fill Rate (Despachado)</span>
                     <span class="p-2 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400">
-                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                        <i data-lucide="truck" class="w-4 h-4"></i>
                     </span>
                 </div>
-                <div class="text-2xl font-extrabold text-slate-900 dark:text-white" id="kpiAcceptance">89.2%</div>
+                <div class="text-2xl font-extrabold text-slate-900 dark:text-white" id="kpiFillRate">94.2%</div>
                 <div class="flex items-center gap-1.5 mt-2 text-xs">
-                    <span class="text-violet-600 dark:text-violet-400 font-semibold">+4.1%</span>
-                    <span class="text-slate-400">sugerencias aprobadas</span>
+                    <span class="text-violet-600 dark:text-violet-400 font-semibold">Despachado / Solicitado</span>
+                    <span class="text-slate-400">óptimo</span>
                 </div>
                 <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 to-purple-400"></div>
             </div>
 
         </section>
 
-        <!-- Charts Section (2 Main Visualizations + Stock Visual) -->
+        <!-- Charts Section (3 Interactive Visualizations) -->
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             
-            <!-- Chart 1: Tendencia Histórica vs Sugerido vs Real -->
+            <!-- Chart 1: Tendencia Histórica vs Sugerido vs Despachado -->
             <div class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700/60 flex flex-col justify-between">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
@@ -292,7 +323,7 @@
                             <i data-lucide="line-chart" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
                             Tendencia de Demanda Histórica vs. Pedido Sugerido IA
                         </h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Comparativa semanal en toneladas (kg x 1,000) con ventana de proyección futura</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Basado en Cantidad_Solicitada_Kg vs Cantidad_Despachada_Kg vs Sugerido_IA_Kg</p>
                     </div>
                     <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl text-xs">
                         <span class="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 shadow-xs font-medium text-emerald-700 dark:text-emerald-400">Semanal</span>
@@ -304,28 +335,28 @@
                     <canvas id="chartTrend"></canvas>
                 </div>
 
-                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/50 flex flex-wrap items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                    <div class="flex items-center gap-4">
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-400"></span> Historico Venta</span>
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/50 flex flex-wrap items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-400"></span> Solicitado Histórico</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Sugerido IA</span>
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-500"></span> Pedido Final</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-500"></span> Despachado Real</span>
                     </div>
-                    <span class="italic text-[11px] text-emerald-600 dark:text-emerald-400">💡 Permite ajustar la capacidad de faena y ruta de distribución.</span>
+                    <span class="italic text-[11px] text-emerald-600 dark:text-emerald-400">💡 Permite programar faena y capacidad de ruta.</span>
                 </div>
             </div>
 
-            <!-- Chart 2: Demanda por Categoría & Canal -->
+            <!-- Chart 2: Demanda por Categoría de Producto -->
             <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-sm border border-slate-200 dark:border-slate-700/60 flex flex-col justify-between">
                 <div>
                     <div class="mb-4">
                         <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                             <i data-lucide="pie-chart" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
-                            Distribución por Categoría de Producto
+                            Distribución por Categoria_Producto
                         </h3>
                         <p class="text-xs text-slate-500 dark:text-slate-400">Participación en volumen del pedido sugerido actual</p>
                     </div>
 
-                    <div class="h-60 w-full relative flex items-center justify-center">
+                    <div class="h-56 w-full relative flex items-center justify-center">
                         <canvas id="chartCategory"></canvas>
                     </div>
                 </div>
@@ -337,16 +368,16 @@
 
         </section>
 
-        <!-- Visual Component: Indicador de Riesgo Logístico e Inventario -->
+        <!-- Visual Component: Semáforo de Cobertura de Inventario & Restricción de Capacidad de Frío -->
         <section class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-5 shadow-md border border-slate-700">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-4">
                 <div>
                     <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1">
-                        <i data-lucide="shield-alert" class="w-4 h-4"></i> Semáforo de Cobertura de Inventario & Salud Logística
+                        <i data-lucide="shield-alert" class="w-4 h-4"></i> Semáforo de Inventario & Capacidad de Frío en Cliente
                     </span>
-                    <h3 class="text-lg font-bold text-white mt-0.5">Estado de Cobertura de Stock en Sucursales y Centros de Distribución</h3>
+                    <h3 class="text-lg font-bold text-white mt-0.5">Control de Cobertura de Stock (Días de Inventario) y Restricción Logística</h3>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <span class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 text-xs font-medium border border-red-500/30">
                         Quiebre (&lt; 2 días)
                     </span>
@@ -363,49 +394,49 @@
             <div class="space-y-4">
                 <div class="space-y-1.5">
                     <div class="flex justify-between text-xs text-slate-300 font-medium">
-                        <span>Balance Global de Inventario Avícola (Vida útil corta: 5-7 días fresco)</span>
-                        <span id="stockBalancePct">88.5% Cobertura Óptima</span>
+                        <span>Estado de Cobertura Global (Vida Útil Fresco: 5-7 días)</span>
+                        <span id="stockBalancePct">83.3% Cobertura Saludable</span>
                     </div>
                     <div class="w-full bg-slate-700/80 rounded-full h-4 overflow-hidden flex p-0.5 border border-slate-600">
                         <!-- Quiebre -->
-                        <div id="barQuiebre" class="bg-red-500 h-full rounded-l-full transition-all duration-500 relative group" style="width: 8.5%">
+                        <div id="barQuiebre" class="bg-red-500 h-full rounded-l-full transition-all duration-500 relative group" style="width: 16.7%">
                             <span class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-red-400 text-[10px] px-2 py-0.5 rounded shadow border border-red-500/40 whitespace-nowrap z-10">
-                                8.5% Riesgo Quiebre
+                                16.7% Riesgo Quiebre
                             </span>
                         </div>
                         <!-- Óptimo -->
-                        <div id="barOptimo" class="bg-emerald-500 h-full transition-all duration-500 relative group" style="width: 78%">
+                        <div id="barOptimo" class="bg-emerald-500 h-full transition-all duration-500 relative group" style="width: 66.6%">
                             <span class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-emerald-400 text-[10px] px-2 py-0.5 rounded shadow border border-emerald-500/40 whitespace-nowrap z-10">
-                                78.0% Nivel Saludable
+                                66.6% Nivel Saludable
                             </span>
                         </div>
                         <!-- Sobreinventario -->
-                        <div id="barSobre" class="bg-amber-500 h-full rounded-r-full transition-all duration-500 relative group" style="width: 13.5%">
+                        <div id="barSobre" class="bg-amber-500 h-full rounded-r-full transition-all duration-500 relative group" style="width: 16.7%">
                             <span class="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-slate-900 text-amber-400 text-[10px] px-2 py-0.5 rounded shadow border border-amber-500/40 whitespace-nowrap z-10">
-                                13.5% Sobreinventario
+                                16.7% Sobreinventario
                             </span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Live Risk Highlights -->
+                <!-- Live Risk Highlights from Excel fields -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
                     <div class="p-3 bg-slate-800/80 rounded-xl border border-red-500/30 flex items-start gap-2.5">
                         <i data-lucide="alert-circle" class="w-5 h-5 text-red-400 shrink-0 mt-0.5"></i>
                         <div>
-                            <p class="font-semibold text-red-300">Riesgo Crítico de Quiebre (Acción Inmediata):</p>
+                            <p class="font-semibold text-red-300">Riesgo Crítico de Quiebre de Stock:</p>
                             <p class="text-slate-300 mt-0.5" id="riskQuiebreText">
-                                Supermercados La Torre (Zona 10) presenta solo 180 kg de <strong class="text-white">Pechuga Deshuesada</strong> para una demanda estimada de 850 kg el fin de semana.
+                                Cliente presenta stock actual de <strong class="text-white">180 Kg</strong> para demanda estimada de 850 Kg (agotamiento en 1.2 días).
                             </p>
                         </div>
                     </div>
 
-                    <div class="p-3 bg-slate-800/80 rounded-xl border border-amber-500/30 flex items-start gap-2.5">
-                        <i data-lucide="archive" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                    <div class="p-3 bg-slate-800/80 rounded-xl border border-blue-500/30 flex items-start gap-2.5">
+                        <i data-lucide="snowflake" class="w-5 h-5 text-blue-400 shrink-0 mt-0.5"></i>
                         <div>
-                            <p class="font-semibold text-amber-300">Riesgo de Merma por Sobreinventario:</p>
-                            <p class="text-slate-300 mt-0.5" id="riskSobreText">
-                                Distribuidora El Centro tiene 2,400 kg de <strong class="text-white">Pollo Entero Fresco</strong> con rotación lenta (vencimiento en 3 días). Se recomienda sugerir promoción/descuento.
+                            <p class="font-semibold text-blue-300">Validación de Capacidad_Refrigeracion_Kg:</p>
+                            <p class="text-slate-300 mt-0.5" id="riskCapacidadText">
+                                La IA restringe automáticamente la sugerencia si el pedido + stock excede la capacidad de cámara fría declarada por el cliente.
                             </p>
                         </div>
                     </div>
@@ -413,19 +444,19 @@
             </div>
         </section>
 
-        <!-- Main Interactive Table: Pedidos Sugeridos -->
+        <!-- Main Interactive Table: Pedidos Sugeridos (Excel Schema Linked) -->
         <section class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/60 overflow-hidden">
             <!-- Table Header Bar -->
             <div class="p-5 border-b border-slate-200 dark:border-slate-700/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <div class="flex items-center gap-2">
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Tabla de Pedidos Sugeridos por IA</h3>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Tabla Operativa de Pedidos Sugeridos</h3>
                         <span id="orderCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                             12 Registros
                         </span>
                     </div>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                        Muestra el cruce entre demanda predecida, inventario en cliente y sugerencia ajustada por IA. El vendedor puede aprobar, modificar o rechazar.
+                        Relación de campos: <code class="text-indigo-600 dark:text-indigo-400">Cliente</code>, <code class="text-indigo-600 dark:text-indigo-400">SKU/Producto</code>, <code class="text-indigo-600 dark:text-indigo-400">Stock_Cliente_Kg</code>, <code class="text-indigo-600 dark:text-indigo-400">Capacidad_Refrigeracion_Kg</code>, <code class="text-indigo-600 dark:text-indigo-400">Sugerido_IA_Kg</code> y <code class="text-indigo-600 dark:text-indigo-400">Precio_Unitario_USD</code>.
                     </p>
                 </div>
 
@@ -441,14 +472,27 @@
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
                         <tr class="bg-slate-50 dark:bg-slate-900/80 text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-700">
-                            <th class="p-3.5 pl-5">Cliente / Canal</th>
-                            <th class="p-3.5">Producto (SKU)</th>
-                            <th class="p-3.5 text-right">Demanda Est. (Kg)</th>
-                            <th class="p-3.5 text-right">Stock Act. (Kg)</th>
-                            <th class="p-3.5 text-right font-bold text-slate-700 dark:text-slate-200">Sugerido IA (Kg)</th>
+                            <th class="p-3.5 pl-5 cursor-pointer hover:text-emerald-600 transition" onclick="sortTable('client')">
+                                Cliente / Canal <i data-lucide="arrow-up-down" class="w-3 h-3 inline ml-0.5 opacity-60"></i>
+                            </th>
+                            <th class="p-3.5 cursor-pointer hover:text-emerald-600 transition" onclick="sortTable('product')">
+                                Producto (SKU) <i data-lucide="arrow-up-down" class="w-3 h-3 inline ml-0.5 opacity-60"></i>
+                            </th>
+                            <th class="p-3.5 text-right cursor-pointer hover:text-emerald-600 transition" onclick="sortTable('demand')">
+                                Demanda Est. <i data-lucide="arrow-up-down" class="w-3 h-3 inline ml-0.5 opacity-60"></i>
+                            </th>
+                            <th class="p-3.5 text-right cursor-pointer hover:text-emerald-600 transition" onclick="sortTable('stock')">
+                                Stock Act. <i data-lucide="arrow-up-down" class="w-3 h-3 inline ml-0.5 opacity-60"></i>
+                            </th>
+                            <th class="p-3.5 text-right">Capac. Frío</th>
+                            <th class="p-3.5 text-right font-bold text-slate-800 dark:text-slate-100 cursor-pointer hover:text-emerald-600 transition" onclick="sortTable('suggested')">
+                                Sugerido IA (Kg) <i data-lucide="arrow-up-down" class="w-3 h-3 inline ml-0.5 opacity-60"></i>
+                            </th>
+                            <th class="p-3.5 text-right">Precio Unit ($)</th>
+                            <th class="p-3.5 text-right font-bold text-slate-800 dark:text-slate-100">Monto Sugerido ($)</th>
                             <th class="p-3.5 text-center">Riesgo / Estado</th>
                             <th class="p-3.5 text-center">Confianza IA</th>
-                            <th class="p-3.5 text-center pr-5">Acciones del Vendedor</th>
+                            <th class="p-3.5 text-center pr-5">Acción Vendedor</th>
                         </tr>
                     </thead>
                     <tbody id="ordersTableBody" class="divide-y divide-slate-200 dark:divide-slate-700/60">
@@ -457,26 +501,132 @@
                 </table>
             </div>
 
-            <!-- Table Footer Pagination & Info -->
+            <!-- Table Footer Summary -->
             <div class="p-4 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-700/60 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2">
                 <div>
-                    Mostrando <span id="visibleRowsCount" class="font-semibold text-slate-800 dark:text-slate-200">12</span> de <span class="font-semibold text-slate-800 dark:text-slate-200">12</span> pedidos sugeridos recomendados para esta semana
+                    Mostrando <span id="visibleRowsCount" class="font-bold text-slate-800 dark:text-slate-200">12</span> de <span class="font-bold text-slate-800 dark:text-slate-200">12</span> pedidos evaluados en el lote actual
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="text-[11px] text-slate-400">Ponderación con promociones activas y estacionalidad de quincena</span>
+                    <span class="text-[11px] text-slate-400">Ponderado con estacionalidad, promociones y límites de almacenamiento frío</span>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- Modal 1: Guía de Decisiones Comerciales (Section 3 #6 requirement) -->
+    <!-- Modal 1: Mapeo de Headers del Excel (Excel Schema Explorer) -->
+    <div id="modalExcelSchema" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl border border-slate-200 dark:border-slate-700 p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+                <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+                    <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Estructura y Encabezados del Archivo Excel 2025</h3>
+                </div>
+                <button onclick="closeModal('modalExcelSchema')" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-600 dark:text-slate-300">
+                A continuación se muestra el mapeo de los encabezados (headers) de las columnas del archivo <strong>Datos_Historicos_Pedidos_Vitali_Avicola_2025.xlsx</strong> agrupados en las 5 dimensiones clave para el motor de Inteligencia Artificial:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                
+                <!-- Dimension 1: Datos de Ventas -->
+                <div class="p-3.5 bg-blue-50/60 dark:bg-slate-900/80 rounded-xl border border-blue-200 dark:border-blue-900/40">
+                    <h4 class="font-bold text-blue-800 dark:text-blue-300 flex items-center gap-1.5 mb-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> 1. Datos de Ventas e Históricos
+                    </h4>
+                    <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                        <li><code class="text-blue-700 dark:text-blue-400 font-semibold">ID_Pedido</code>: Identificador del pedido.</li>
+                        <li><code class="text-blue-700 dark:text-blue-400 font-semibold">Fecha_Pedido</code>: Timestamp para series temporales.</li>
+                        <li><code class="text-blue-700 dark:text-blue-400 font-semibold">Cantidad_Solicitada_Kg</code>: Pedido histórico real.</li>
+                        <li><code class="text-blue-700 dark:text-blue-400 font-semibold">Cantidad_Despachada_Kg</code>: Venta efectiva despachada.</li>
+                        <li><code class="text-blue-700 dark:text-blue-400 font-semibold">Precio_Unitario_USD</code>: Precio base por kilogramo.</li>
+                        <li><code class="text-blue-700 dark:text-blue-400 font-semibold">Monto_Total_USD</code>: Valor total de la transacción.</li>
+                    </ul>
+                </div>
+
+                <!-- Dimension 2: Datos de Clientes -->
+                <div class="p-3.5 bg-emerald-50/60 dark:bg-slate-900/80 rounded-xl border border-emerald-200 dark:border-emerald-900/40">
+                    <h4 class="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5 mb-2">
+                        <i data-lucide="users" class="w-4 h-4"></i> 2. Datos de Clientes y Canales
+                    </h4>
+                    <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                        <li><code class="text-emerald-700 dark:text-emerald-400 font-semibold">ID_Cliente</code>: Código único de cliente.</li>
+                        <li><code class="text-emerald-700 dark:text-emerald-400 font-semibold">Nombre_Cliente</code>: Razon social / sucursal.</li>
+                        <li><code class="text-emerald-700 dark:text-emerald-400 font-semibold">Tipo_Cliente</code>: Canal (Supermercados, HORECA, Mayorista).</li>
+                        <li><code class="text-emerald-700 dark:text-emerald-400 font-semibold">Ubicacion_Zona</code>: Zona geográfica de distribución.</li>
+                        <li><code class="text-emerald-700 dark:text-emerald-400 font-semibold">Frecuencia_Compra_Dias</code>: Intervalo de reabastecimiento.</li>
+                    </ul>
+                </div>
+
+                <!-- Dimension 3: Datos de Productos -->
+                <div class="p-3.5 bg-amber-50/60 dark:bg-slate-900/80 rounded-xl border border-amber-200 dark:border-amber-900/40">
+                    <h4 class="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5 mb-2">
+                        <i data-lucide="box" class="w-4 h-4"></i> 3. Datos de Productos y Caducidad
+                    </h4>
+                    <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                        <li><code class="text-amber-700 dark:text-amber-400 font-semibold">SKU</code>: Código único de producto.</li>
+                        <li><code class="text-amber-700 dark:text-amber-400 font-semibold">Nombre_Producto</code>: Descripción comercial.</li>
+                        <li><code class="text-amber-700 dark:text-amber-400 font-semibold">Categoria_Producto</code>: Pollo Entero, Cortes, Procesados, Huevo.</li>
+                        <li><code class="text-amber-700 dark:text-amber-400 font-semibold">Vida_Util_Dias</code>: Caducidad (5-7 días en fresco).</li>
+                        <li><code class="text-amber-700 dark:text-amber-400 font-semibold">Tipo_Empaque</code>: Presentación (Granel, Bandeja, Congelado).</li>
+                    </ul>
+                </div>
+
+                <!-- Dimension 4: Inventario y Logística -->
+                <div class="p-3.5 bg-purple-50/60 dark:bg-slate-900/80 rounded-xl border border-purple-200 dark:border-purple-900/40">
+                    <h4 class="font-bold text-purple-800 dark:text-purple-300 flex items-center gap-1.5 mb-2">
+                        <i data-lucide="truck" class="w-4 h-4"></i> 4. Datos de Inventario y Capacidad
+                    </h4>
+                    <ul class="space-y-1.5 text-slate-600 dark:text-slate-300">
+                        <li><code class="text-purple-700 dark:text-purple-400 font-semibold">Stock_Cliente_Kg</code>: Stock disponible estimado en cliente.</li>
+                        <li><code class="text-purple-700 dark:text-purple-400 font-semibold">Capacidad_Refrigeracion_Kg</code>: Límite cámara fría cliente.</li>
+                        <li><code class="text-purple-700 dark:text-purple-400 font-semibold">Stock_Planta_Kg</code>: Inventario disponible en CD Vitali.</li>
+                        <li><code class="text-purple-700 dark:text-purple-400 font-semibold">Tiempo_Entrega_Horas</code>: Lead time logístico.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Dimension 5: Output IA y Feature Engineering -->
+            <div class="p-4 bg-slate-900 text-white rounded-xl space-y-2 text-xs">
+                <h4 class="font-bold text-emerald-400 flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> 5. Variables de IA e Ingeniería de Características
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-slate-300">
+                    <div class="p-2.5 bg-slate-800 rounded-lg border border-slate-700">
+                        <strong class="text-white block mb-0.5"><code class="text-emerald-300">Sugerido_IA_Kg</code>:</strong>
+                        Volumen recomendado ajustado por algoritmo predictivo XGBoost / ARIMA.
+                    </div>
+                    <div class="p-2.5 bg-slate-800 rounded-lg border border-slate-700">
+                        <strong class="text-white block mb-0.5"><code class="text-emerald-300">Promocion_Activa</code>:</strong>
+                        Flag binario (0/1) que pondera incrementos por promociones de catálogo.
+                    </div>
+                    <div class="p-2.5 bg-slate-800 rounded-lg border border-slate-700">
+                        <strong class="text-white block mb-0.5"><code class="text-emerald-300">Efecto_Quincena</code>:</strong>
+                        Variable estacional que multiplica demanda en días 15 y 30 de cada mes.
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button onclick="closeModal('modalExcelSchema')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition">
+                    Cerrar Mapeo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Guía de Decisiones Comerciales (Section 3 Requirement) -->
     <div id="modalDecisionGuide" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl border border-slate-200 dark:border-slate-700 p-6 space-y-5">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
                 <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400">
                     <i data-lucide="compass" class="w-6 h-6"></i>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Guía de Decisiones Comerciales por Visual</h3>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Guía de Decisiones Comerciales por Visualización</h3>
                 </div>
                 <button onclick="closeModal('modalDecisionGuide')" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -484,62 +634,51 @@
             </div>
 
             <p class="text-xs text-slate-600 dark:text-slate-300">
-                Esta guía detalla las decisiones comerciales específicas que cada visualización y KPI permite tomar al equipo comercial, gerentes de ventas y supervisores de logística de <strong>Vitali Avícola</strong>:
+                Esta guía detalla las decisiones comerciales concretas que cada componente del dashboard permite ejecutar a los vendedores y gerentes de <strong>Vitali Avícola</strong>:
             </p>
 
             <div class="space-y-4 text-xs">
-                <!-- Visual 1 -->
+                <!-- Guide Item 1 -->
                 <div class="p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700">
                     <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 text-sm">
                         <i data-lucide="activity" class="w-4 h-4 text-emerald-500"></i>
-                        1. KPIs de Volumen Sugerido y Precisión (MAPE)
+                        1. KPIs Principales (Volumen, Valor $, MAPE y Fill Rate)
                     </h4>
                     <p class="mt-1 text-slate-600 dark:text-slate-300">
-                        <strong>Decisión Comercial:</strong> Planificación de capacidad de distribución y compras de alimento balanceado. Si el MAPE es &gt;90%, el Gerente Comercial puede autorizar la programación de rutas logísticas y preparación de lotes de faena con 5 días de anticipación sin temor a cancelaciones masivas.
+                        <strong>Decisión Comercial:</strong> Programación de faena en planta y planificación de rutas de flota refrigerada. Con precisión superior al 90%, el equipo comercial autoriza la carga logística sin riesgo de devoluciones por sobrestock.
                     </p>
                 </div>
 
-                <!-- Visual 2 -->
+                <!-- Guide Item 2 -->
                 <div class="p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700">
                     <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 text-sm">
-                        <i data-lucide="trending-up" class="w-4 h-4 text-blue-500"></i>
-                        2. Gráfico de Tendencia (Histórico vs Sugerido vs Real)
+                        <i data-lucide="line-chart" class="w-4 h-4 text-blue-500"></i>
+                        2. Gráfico de Tendencia (Solicitado vs Sugerido vs Despachado)
                     </h4>
                     <p class="mt-1 text-slate-600 dark:text-slate-300">
-                        <strong>Decisión Comercial:</strong> Evaluación de elasticidad y captura de picos estacionales (p. ej. Días festivos, quincenas o bonos). Permite al vendedor anticipar incrementos de demanda en supermercados antes de que la competencia agote inventarios.
+                        <strong>Decisión Comercial:</strong> Anticipación de picos de demanda por quincena. Identifica brechas entre lo que el cliente acostumbra pedir manualmente y la demanda real que la IA predice para evitar desabastecimiento.
                     </p>
                 </div>
 
-                <!-- Visual 3 -->
-                <div class="p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 text-sm">
-                        <i data-lucide="pie-chart" class="w-4 h-4 text-indigo-500"></i>
-                        3. Distribución por Categoría de Producto
-                    </h4>
-                    <p class="mt-1 text-slate-600 dark:text-slate-300">
-                        <strong>Decisión Comercial:</strong> Estrategia de mezcla de productos (Product Mix) y promociones cruzadas. Si la categoría "Procesados" baja de su meta histórica, se activan combos de empuje junto a pechuga fresca.
-                    </p>
-                </div>
-
-                <!-- Visual 4 -->
+                <!-- Guide Item 3 -->
                 <div class="p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700">
                     <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 text-sm">
                         <i data-lucide="shield-alert" class="w-4 h-4 text-red-500"></i>
-                        4. Semáforo y Barra de Riesgo de Inventario (Quiebre / Sobreinventario)
+                        3. Semáforo de Inventario & Capacidad de Frío en Cliente
                     </h4>
                     <p class="mt-1 text-slate-600 dark:text-slate-300">
-                        <strong>Decisión Comercial:</strong> Prevención de ventas perdidas por desabastecimiento o mermas por vencimiento de producto perecedero (vida útil de 5 a 7 días en fresco). Prioriza despachos exprés a clientes en rojo y activa promociones relámpago en clientes en amarillo.
+                        <strong>Decisión Comercial:</strong> Gestión preventiva de mermas y prevención de desabastecimiento en góndola. Prioriza entregas exprés para clientes con stock &lt;2 días y limita pedidos si exceden la capacidad física de refrigeración del cliente.
                     </p>
                 </div>
 
-                <!-- Visual 5 -->
+                <!-- Guide Item 4 -->
                 <div class="p-3.5 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-700">
                     <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 text-sm">
                         <i data-lucide="table" class="w-4 h-4 text-emerald-500"></i>
-                        5. Tabla Operativa con Explicabilidad IA
+                        4. Tabla Operativa con Explicabilidad Algorítmica
                     </h4>
                     <p class="mt-1 text-slate-600 dark:text-slate-300">
-                        <strong>Decisión Comercial:</strong> Negociación cara a cara del vendedor con el encargado de compras del cliente. El vendedor fundamenta el volumen pedido respaldado en datos transparentes ("La IA sugiere +30% de pechuga porque se acerca el pago de quincena y tu stock actual dura solo 1.5 días").
+                        <strong>Decisión Comercial:</strong> Cierre de negociación y fundamentación de venta. El vendedor argumenta el pedido sugerido ante el comprador del cliente sustentado en datos objetivos ("La IA sugiere 700 Kg de Pechuga porque tu stock actual dura solo 1.2 días y viene fin de semana de quincena").
                     </p>
                 </div>
             </div>
@@ -552,112 +691,7 @@
         </div>
     </div>
 
-    <!-- Modal 2: Clasificación de Datos y Arquitectura de IA (Section 3 Data Selection) -->
-    <div id="modalDataClassification" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl border border-slate-200 dark:border-slate-700 p-6 space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
-                <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
-                    <i data-lucide="database" class="w-6 h-6"></i>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Clasificación de Campos del Excel y Variables de IA</h3>
-                </div>
-                <button onclick="closeModal('modalDataClassification')" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <p class="text-xs text-slate-600 dark:text-slate-300">
-                A partir del archivo histórico de pedidos 2025 de <strong>Vitali Avícola</strong>, los datos fueron categorizados en 5 dimensiones estratégicas para alimentar el modelo de IA:
-            </p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                
-                <!-- Group 1 -->
-                <div class="p-3.5 bg-blue-50/50 dark:bg-slate-900/80 rounded-xl border border-blue-200 dark:border-blue-900/40">
-                    <h4 class="font-bold text-blue-800 dark:text-blue-300 flex items-center gap-1.5 mb-2">
-                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Datos de Ventas e Históricos
-                    </h4>
-                    <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
-                        <li><strong>ID_Pedido / Fecha_Pedido:</strong> Registro temporal.</li>
-                        <li><strong>Cantidad_Solicitada (kg):</strong> Pedido real histórico.</li>
-                        <li><strong>Cantidad_Despachada (kg):</strong> Ventas efectivas.</li>
-                        <li><strong>Precio_Unitario / Valor_Total ($):</strong> Facturación.</li>
-                        <li><strong>Frecuencia_Compra:</strong> Días entre pedidos.</li>
-                    </ul>
-                </div>
-
-                <!-- Group 2 -->
-                <div class="p-3.5 bg-emerald-50/50 dark:bg-slate-900/80 rounded-xl border border-emerald-200 dark:border-emerald-900/40">
-                    <h4 class="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5 mb-2">
-                        <i data-lucide="users" class="w-4 h-4"></i> Datos de Clientes
-                    </h4>
-                    <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
-                        <li><strong>ID_Cliente / Nombre_Cliente:</strong> Identificación.</li>
-                        <li><strong>Tipo_Cliente (Canal):</strong> Supermercado, HORECA, Mayorista.</li>
-                        <li><strong>Ubicación / Ruta_Entrega:</strong> Zona geográfica.</li>
-                        <li><strong>Capacidad_Refrigeración:</strong> Límite de stock del cliente.</li>
-                        <li><strong>Historial_Cumplimiento_Pago:</strong> Scoring de crédito.</li>
-                    </ul>
-                </div>
-
-                <!-- Group 3 -->
-                <div class="p-3.5 bg-amber-50/50 dark:bg-slate-900/80 rounded-xl border border-amber-200 dark:border-amber-900/40">
-                    <h4 class="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5 mb-2">
-                        <i data-lucide="box" class="w-4 h-4"></i> Datos de Productos
-                    </h4>
-                    <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
-                        <li><strong>SKU / Nombre_Producto:</strong> Código de artículo.</li>
-                        <li><strong>Categoría:</strong> Pollo Entero, Cortes, Procesados, Huevo.</li>
-                        <li><strong>Tipo_Presentación:</strong> Fresco vs. Congelado.</li>
-                        <li><strong>Vida_Útil_Días:</strong> Caducidad (5-7 días fresco).</li>
-                        <li><strong>Margen_Comercial ($):</strong> Prioridad de rentabilidad.</li>
-                    </ul>
-                </div>
-
-                <!-- Group 4 -->
-                <div class="p-3.5 bg-purple-50/50 dark:bg-slate-900/80 rounded-xl border border-purple-200 dark:border-purple-900/40">
-                    <h4 class="font-bold text-purple-800 dark:text-purple-300 flex items-center gap-1.5 mb-2">
-                        <i data-lucide="truck" class="w-4 h-4"></i> Inventario & Logística
-                    </h4>
-                    <ul class="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-300">
-                        <li><strong>Stock_Disponible_Planta:</strong> Inventario en CD Vitali.</li>
-                        <li><strong>Stock_Estimado_Cliente:</strong> Inventario en góndola.</li>
-                        <li><strong>Lead_Time_Entrega (horas):</strong> Tiempo de reabastecimiento.</li>
-                        <li><strong>Capacidad_Camión_Refrigerado:</strong> Restricción de carga.</li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <!-- Additional AI Feature Engineering Proposals -->
-            <div class="p-4 bg-slate-900 text-white rounded-xl space-y-2 text-xs">
-                <h4 class="font-bold text-emerald-400 flex items-center gap-1.5">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i> Variables Adicionales Propuestas para la IA (Ingeniería de Características)
-                </h4>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-slate-300">
-                    <div class="p-2 bg-slate-800 rounded border border-slate-700">
-                        <strong class="text-white block">1. Calendario Promocional & Festivos:</strong>
-                        Fechas de pago de quincena, Día de la Madre, temporada navideña, etc.
-                    </div>
-                    <div class="p-2 bg-slate-800 rounded border border-slate-700">
-                        <strong class="text-white block">2. Factores Climáticos:</strong>
-                        Temperatura promedio (afecta mortandad de granja y consumo de cortes magros).
-                    </div>
-                    <div class="p-2 bg-slate-800 rounded border border-slate-700">
-                        <strong class="text-white block">3. Elasticidad de Precio & Competencia:</strong>
-                        Variación de precios de sustitutos (carne de res/cerdo) en el mercado.
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex justify-end pt-2">
-                <button onclick="closeModal('modalDataClassification')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-xs transition">
-                    Cerrar Detalle
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal 3: Modal Explicativo de Pedido Individual (IA Explainability) -->
+    <!-- Modal 3: Explicabilidad del Pedido Individual (AI Explainability Modal) -->
     <div id="modalOrderDetail" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 dark:border-slate-700 p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
@@ -677,16 +711,16 @@
                         <strong id="modalDetailDemand" class="text-sm text-slate-800 dark:text-slate-200">0 Kg</strong>
                     </div>
                     <div>
-                        <span class="text-slate-400 block text-[11px]">Stock Disponible</span>
+                        <span class="text-slate-400 block text-[11px]">Stock Actual Cliente</span>
                         <strong id="modalDetailStock" class="text-sm text-slate-800 dark:text-slate-200">0 Kg</strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">Capacidad Frío Cliente</span>
+                        <strong id="modalDetailCap" class="text-sm text-slate-800 dark:text-slate-200">0 Kg</strong>
                     </div>
                     <div>
                         <span class="text-slate-400 block text-[11px]">Sugerido IA Recomendado</span>
                         <strong id="modalDetailSuggested" class="text-sm text-emerald-600 dark:text-emerald-400">0 Kg</strong>
-                    </div>
-                    <div>
-                        <span class="text-slate-400 block text-[11px]">Confianza del Modelo</span>
-                        <strong id="modalDetailConfidence" class="text-sm text-blue-600 dark:text-blue-400">0%</strong>
                     </div>
                 </div>
 
@@ -702,7 +736,7 @@
 
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-700">
                 <button onclick="closeModal('modalOrderDetail')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium">
-                    Volver
+                    Cerrar
                 </button>
                 <button onclick="approveSingleModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center gap-1.5 shadow-sm">
                     <i data-lucide="check" class="w-4 h-4"></i> Aprobar Sugerido
@@ -713,20 +747,20 @@
 
     <!-- Application Logic Script -->
     <script>
-        // Synthetic Dataset based on Vitali Avícola Excel 2025 Case
+        // Data structure aligned with Excel Headers of Vitali Avícola
         const rawOrderData = [
-            { id: 1, client: 'Supermercados La Torre - Z.10', clientType: 'Supermercados', category: 'Cortes Especiales', product: 'Pechuga Deshuesada Fresca', demand: 850, stock: 180, suggested: 700, risk: 'quiebre', confidence: '96%', reason: 'Stock crítico (<1 día). Se aproxima fin de semana de quincena con alta rotación en zona alta.', period: 'mar' },
-            { id: 2, client: 'Pollo Campero / Franquicias', clientType: 'HORECA', category: 'Pollo Fresco', product: 'Pollo Entero Calibre 3.2', demand: 3200, stock: 1100, suggested: 2200, risk: 'optimo', confidence: '98%', reason: 'Demanda estable por menú regular. Stock cubre 2 días; pedido alineado con capacidad de almacenamiento.', period: 'mar' },
-            { id: 3, client: 'Distribuidora El Centro', clientType: 'Mayoristas', category: 'Pollo Fresco', product: 'Pollo Entero Fresco', demand: 1200, stock: 2400, suggested: 400, risk: 'sobreinventario', confidence: '89%', reason: 'Cliente con sobrestock por baja rotación la semana previa. Se reduce el pedido sugerido para evitar mermas.', period: 'mar' },
-            { id: 4, client: 'Hotel Intercontinental', clientType: 'HORECA', category: 'Cortes Especiales', product: 'Muslo Encuentro deshuesado', demand: 450, stock: 80, suggested: 400, risk: 'quiebre', confidence: '94%', reason: 'Evento corporativo reservado en el hotel eleva consumo estimado en +40%.', period: 'mar' },
-            { id: 5, client: 'Supermercado Walmart Norte', clientType: 'Supermercados', category: 'Procesados', product: 'Salchicha de Pollo Tradicional 500g', demand: 1500, stock: 600, suggested: 950, risk: 'optimo', confidence: '91%', reason: 'Promoción de catálogo activa. Ajuste sugerido incluye +15% de stock de seguridad.', period: 'mar' },
-            { id: 6, client: 'Mercado Central Puesto 14', clientType: 'Detalle', category: 'Huevo', product: 'Huevo Blanco Grande (Caja 360 u)', demand: 300, stock: 40, suggested: 270, risk: 'quiebre', confidence: '92%', reason: 'Inventario casi agotado. Frecuencia de compra de cliente es de cada 3 días.', period: 'mar' },
-            { id: 7, client: 'Distribuidora San José', clientType: 'Mayoristas', category: 'Procesados', product: 'Jamón de Pechuga de Pavo/Pollo', demand: 800, stock: 1300, suggested: 200, risk: 'sobreinventario', confidence: '87%', reason: 'Stock sobrepasa los 10 días de cobertura. Se sugiere pausar pedido principal.', period: 'mar' },
-            { id: 8, client: 'Restaurantes Pinulito', clientType: 'HORECA', category: 'Pollo Fresco', product: 'Cortes de Pollo Marinado', demand: 2100, stock: 500, suggested: 1650, risk: 'optimo', confidence: '95%', reason: 'Consumo constante. Sugerido optimiza la carga completa del camión refrigerado de ruta.', period: 'mar' },
-            { id: 9, client: 'Supermercados Paiz Pradera', clientType: 'Supermercados', category: 'Huevo', product: 'Huevo Rojo Orgánico 12 pack', demand: 600, stock: 120, suggested: 500, risk: 'quiebre', confidence: '93%', reason: 'Tendencia creciente en consumo de huevo orgánico durante marzo.', period: 'mar' },
-            { id: 10, client: 'Embutidos del Sur', clientType: 'Detalle', category: 'Procesados', product: 'Chorizo Avícola Parrillero', demand: 400, stock: 420, suggested: 100, risk: 'optimo', confidence: '88%', reason: 'Inventario equilibrado. Pedido de mantenimiento.', period: 'mar' },
-            { id: 11, client: 'Comedor Industrial Bimbo', clientType: 'Detalle', category: 'Cortes Especiales', product: 'Milanesa de Pechuga Empanizada', demand: 750, stock: 100, suggested: 670, risk: 'quiebre', confidence: '95%', reason: 'Contrato institucional requiere abastecimiento garantizado para menús semanales.', period: 'mar' },
-            { id: 12, client: 'Super Tiendas Suma', clientType: 'Supermercados', category: 'Pollo Fresco', product: 'Pollo Entero Congelado', demand: 1800, stock: 2900, suggested: 300, risk: 'sobreinventario', confidence: '90%', reason: 'Exceso de stock congelado. Se sugiere reasignar cupo de pedido a productos frescos.', period: 'mar' }
+            { id: 1, client: 'Supermercados La Torre - Z.10', clientType: 'Supermercados', category: 'Cortes Especiales', product: 'Pechuga Deshuesada Fresca', sku: 'SKU-101', demand: 850, stock: 180, capCold: 1000, priceUSD: 4.80, suggestedBase: 700, suggested: 700, risk: 'quiebre', confidence: '96%', reason: 'Stock crítico (<1.2 días). Se aproxima fin de semana de quincena con alta rotación en zona alta.', period: 'mar' },
+            { id: 2, client: 'Pollo Campero / Franquicias', clientType: 'HORECA', category: 'Pollo Fresco', product: 'Pollo Entero Calibre 3.2', sku: 'SKU-204', demand: 3200, stock: 1100, capCold: 4000, priceUSD: 2.90, suggestedBase: 2200, suggested: 2200, risk: 'optimo', confidence: '98%', reason: 'Demanda estable por menú regular. Stock cubre 2 días; pedido alineado con capacidad de almacenamiento.', period: 'mar' },
+            { id: 3, client: 'Distribuidora El Centro', clientType: 'Mayoristas', category: 'Pollo Fresco', product: 'Pollo Entero Fresco', sku: 'SKU-201', demand: 1200, stock: 2400, capCold: 3000, priceUSD: 2.75, suggestedBase: 400, suggested: 400, risk: 'sobreinventario', confidence: '89%', reason: 'Cliente con sobrestock por baja rotación la semana previa. Se reduce el pedido sugerido para evitar mermas.', period: 'mar' },
+            { id: 4, client: 'Hotel Intercontinental', clientType: 'HORECA', category: 'Cortes Especiales', product: 'Muslo Encuentro deshuesado', sku: 'SKU-108', demand: 450, stock: 80, capCold: 600, priceUSD: 3.90, suggestedBase: 400, suggested: 400, risk: 'quiebre', confidence: '94%', reason: 'Evento corporativo reservado en el hotel eleva consumo estimado en +40%.', period: 'mar' },
+            { id: 5, client: 'Supermercado Walmart Norte', clientType: 'Supermercados', category: 'Procesados', product: 'Salchicha de Pollo Tradicional 500g', sku: 'SKU-305', demand: 1500, stock: 600, capCold: 2000, priceUSD: 2.10, suggestedBase: 950, suggested: 950, risk: 'optimo', confidence: '91%', reason: 'Promoción de catálogo activa. Ajuste sugerido incluye +15% de stock de seguridad.', period: 'mar' },
+            { id: 6, client: 'Mercado Central Puesto 14', clientType: 'Detalle', category: 'Huevo', product: 'Huevo Blanco Grande (Caja 360 u)', sku: 'SKU-402', demand: 300, stock: 40, capCold: 400, priceUSD: 38.00, suggestedBase: 270, suggested: 270, risk: 'quiebre', confidence: '92%', reason: 'Inventario casi agotado. Frecuencia de compra de cliente es de cada 3 días.', period: 'mar' },
+            { id: 7, client: 'Distribuidora San José', clientType: 'Mayoristas', category: 'Procesados', product: 'Jamón de Pechuga de Pavo/Pollo', sku: 'SKU-312', demand: 800, stock: 1300, capCold: 1800, priceUSD: 3.40, suggestedBase: 200, suggested: 200, risk: 'sobreinventario', confidence: '87%', reason: 'Stock sobrepasa los 10 días de cobertura. Se sugiere pausar pedido principal.', period: 'mar' },
+            { id: 8, client: 'Restaurantes Pinulito', clientType: 'HORECA', category: 'Pollo Fresco', product: 'Cortes de Pollo Marinado', sku: 'SKU-209', demand: 2100, stock: 500, capCold: 2500, priceUSD: 3.10, suggestedBase: 1650, suggested: 1650, risk: 'optimo', confidence: '95%', reason: 'Consumo constante. Sugerido optimiza la carga completa del camión refrigerado de ruta.', period: 'mar' },
+            { id: 9, client: 'Supermercados Paiz Pradera', clientType: 'Supermercados', category: 'Huevo', product: 'Huevo Rojo Orgánico 12 pack', sku: 'SKU-410', demand: 600, stock: 120, capCold: 800, priceUSD: 3.20, suggestedBase: 500, suggested: 500, risk: 'quiebre', confidence: '93%', reason: 'Tendencia creciente en consumo de huevo orgánico durante marzo.', period: 'mar' },
+            { id: 10, client: 'Embutidos del Sur', clientType: 'Detalle', category: 'Procesados', product: 'Chorizo Avícola Parrillero', sku: 'SKU-302', demand: 400, stock: 420, capCold: 800, priceUSD: 2.80, suggestedBase: 100, suggested: 100, risk: 'optimo', confidence: '88%', reason: 'Inventario equilibrado. Pedido de mantenimiento.', period: 'mar' },
+            { id: 11, client: 'Comedor Industrial Bimbo', clientType: 'Detalle', category: 'Cortes Especiales', product: 'Milanesa de Pechuga Empanizada', sku: 'SKU-115', demand: 750, stock: 100, capCold: 900, priceUSD: 4.20, suggestedBase: 670, suggested: 670, risk: 'quiebre', confidence: '95%', reason: 'Contrato institucional requiere abastecimiento garantizado para menús semanales.', period: 'mar' },
+            { id: 12, client: 'Super Tiendas Suma', clientType: 'Supermercados', category: 'Pollo Fresco', product: 'Pollo Entero Congelado', sku: 'SKU-205', demand: 1800, stock: 2900, capCold: 3200, priceUSD: 2.60, suggestedBase: 300, suggested: 300, risk: 'sobreinventario', confidence: '90%', reason: 'Exceso de stock congelado. Se sugiere reasignar cupo de pedido a productos frescos.', period: 'mar' }
         ];
 
         // State Management
@@ -734,34 +768,33 @@
         let chartTrendInstance = null;
         let chartCategoryInstance = null;
         let selectedRowForModal = null;
+        let currentSortCol = null;
+        let currentSortAsc = true;
+        let isPromoActive = true;
 
-        // Initialize icons and dashboard on load
+        // Initialize icons and dashboard on page load
         window.onload = function() {
             lucide.createIcons();
             initCharts();
-            renderTable();
-            updateKPIsAndMeters();
+            applyFilters();
         };
 
-        // Dark Mode Toggle Function
+        // Dark Mode Toggle
         function toggleDarkMode() {
             document.documentElement.classList.toggle('dark');
-            // Re-render charts for appropriate grid colors
             if (chartTrendInstance) chartTrendInstance.destroy();
             if (chartCategoryInstance) chartCategoryInstance.destroy();
             initCharts();
         }
 
-        // Initialize Chart.js Instances
+        // Initialize Chart.js Visualizations
         function initCharts() {
             const isDark = document.documentElement.classList.contains('dark');
             const gridColor = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.06)';
             const textColor = isDark ? '#94a3b8' : '#64748b';
 
-            // Chart 1: Line / Trend Chart (Demanda vs Sugerido vs Pedido Real)
+            // Chart 1: Line / Trend Chart
             const ctxTrend = document.getElementById('chartTrend').getContext('2d');
-            
-            // Generate historical weeks and forecast horizon
             const labels = ['Sem 5 (Feb)', 'Sem 6 (Feb)', 'Sem 7 (Feb)', 'Sem 8 (Feb)', 'Sem 9 (Mar)', 'Sem 10 (Mar)', 'Sem 11 (Mar-IA)', 'Sem 12 (Mar-IA)'];
             
             chartTrendInstance = new Chart(ctxTrend, {
@@ -770,7 +803,7 @@
                     labels: labels,
                     datasets: [
                         {
-                            label: 'Demanda Real Histórica (Ton)',
+                            label: 'Cantidad_Solicitada_Kg (Ton)',
                             data: [1210, 1280, 1250, 1310, 1340, 1390, null, null],
                             borderColor: '#94a3b8',
                             backgroundColor: 'rgba(148, 163, 184, 0.1)',
@@ -779,7 +812,7 @@
                             tension: 0.3
                         },
                         {
-                            label: 'Pedido Sugerido IA (Ton)',
+                            label: 'Sugerido_IA_Kg (Ton)',
                             data: [1200, 1270, 1260, 1300, 1350, 1380, 1428, 1460],
                             borderColor: '#16a34a',
                             backgroundColor: 'rgba(22, 163, 74, 0.12)',
@@ -790,7 +823,7 @@
                             tension: 0.3
                         },
                         {
-                            label: 'Pedido Final Aprobado (Ton)',
+                            label: 'Cantidad_Despachada_Kg (Ton)',
                             data: [1195, 1275, 1255, 1305, 1345, 1385, 1410, null],
                             borderColor: '#3b82f6',
                             borderDash: [5, 5],
@@ -829,7 +862,7 @@
                 }
             });
 
-            // Chart 2: Category Distribution Donut Chart
+            // Chart 2: Category Donut Chart
             const ctxCat = document.getElementById('chartCategory').getContext('2d');
             chartCategoryInstance = new Chart(ctxCat, {
                 type: 'doughnut',
@@ -845,14 +878,11 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    cutout: '70%',
-                    plugins: {
-                        legend: { display: false }
-                    }
+                    cutout: '68%',
+                    plugins: { legend: { display: false } }
                 }
             });
 
-            // Update custom HTML legend for Category Chart
             updateCategoryLegend();
         }
 
@@ -876,7 +906,57 @@
             `).join('');
         }
 
-        // Filter Execution Function
+        // Simulation & Scenario Tuning
+        function updateSimulationScenario() {
+            const boostVal = parseInt(document.getElementById('simBoostRange').value) || 0;
+            document.getElementById('simBoostVal').innerText = `+${boostVal}%`;
+
+            const promoMultiplier = isPromoActive ? 1.05 : 1.0;
+            const boostMultiplier = 1 + (boostVal / 100);
+
+            rawOrderData.forEach(item => {
+                item.suggested = Math.round(item.suggestedBase * boostMultiplier * promoMultiplier);
+            });
+
+            applyFilters();
+        }
+
+        function togglePromoScenario() {
+            isPromoActive = !isPromoActive;
+            const btn = document.getElementById('simPromoBtn');
+            if (isPromoActive) {
+                btn.className = "px-3 py-2 rounded-xl bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-semibold flex items-center gap-1.5 transition hover:bg-emerald-600/40";
+                btn.innerHTML = `<i data-lucide="tag" class="w-3.5 h-3.5"></i> Promociones Activas: ON`;
+            } else {
+                btn.className = "px-3 py-2 rounded-xl bg-slate-800 text-slate-400 border border-slate-700 font-semibold flex items-center gap-1.5 transition hover:bg-slate-700";
+                btn.innerHTML = `<i data-lucide="tag" class="w-3.5 h-3.5"></i> Promociones Activas: OFF`;
+            }
+            lucide.createIcons();
+            updateSimulationScenario();
+        }
+
+        // Table Sorting Logic
+        function sortTable(column) {
+            if (currentSortCol === column) {
+                currentSortAsc = !currentSortAsc;
+            } else {
+                currentSortCol = column;
+                currentSortAsc = true;
+            }
+
+            currentOrders.sort((a, b) => {
+                let valA = a[column];
+                let valB = b[column];
+                if (typeof valA === 'string') {
+                    return currentSortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+                }
+                return currentSortAsc ? valA - valB : valB - valA;
+            });
+
+            renderTable();
+        }
+
+        // Apply Commercial Filters
         function applyFilters() {
             const period = document.getElementById('filterPeriod').value;
             const clientType = document.getElementById('filterClientType').value;
@@ -889,7 +969,9 @@
                 const matchClientType = (clientType === 'all' || item.clientType === clientType);
                 const matchCategory = (category === 'all' || item.category === category);
                 const matchRisk = (risk === 'all' || item.risk === risk);
-                const matchSearch = item.client.toLowerCase().includes(search) || item.product.toLowerCase().includes(search);
+                const matchSearch = item.client.toLowerCase().includes(search) || 
+                                    item.product.toLowerCase().includes(search) || 
+                                    item.sku.toLowerCase().includes(search);
 
                 return matchPeriod && matchClientType && matchCategory && matchRisk && matchSearch;
             });
@@ -904,10 +986,12 @@
             document.getElementById('filterCategory').value = 'all';
             document.getElementById('filterRisk').value = 'all';
             document.getElementById('filterSearch').value = '';
-            applyFilters();
+            document.getElementById('simBoostRange').value = 10;
+            isPromoActive = true;
+            updateSimulationScenario();
         }
 
-        // Render Suggested Orders Table
+        // Render Table Component
         function renderTable() {
             const tbody = document.getElementById('ordersTableBody');
             const countBadge = document.getElementById('orderCountBadge');
@@ -919,7 +1003,7 @@
             if (currentOrders.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="8" class="p-8 text-center text-slate-400">
+                        <td colspan="11" class="p-8 text-center text-slate-400">
                             <i data-lucide="inbox" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
                             No se encontraron pedidos sugeridos que coincidan con los filtros seleccionados.
                         </td>
@@ -930,17 +1014,22 @@
             }
 
             tbody.innerHTML = currentOrders.map(item => {
-                // Risk Badge Styling
+                // Calculate Total Suggested Amount in USD
+                const totalUSD = item.suggested * item.priceUSD;
+                
+                // Cold capacity warning
+                const isOverCap = (item.suggested + item.stock) > item.capCold;
+
+                // Risk Badge
                 let riskBadge = '';
                 if (item.risk === 'quiebre') {
-                    riskBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 flex items-center justify-center gap-1"><i data-lucide="alert-circle" class="w-3 h-3"></i> Riesgo Quiebre</span>`;
+                    riskBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 flex items-center justify-center gap-1"><i data-lucide="alert-circle" class="w-3 h-3"></i> Quiebre</span>`;
                 } else if (item.risk === 'sobreinventario') {
-                    riskBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 flex items-center justify-center gap-1"><i data-lucide="archive" class="w-3 h-3"></i> Sobreinventario</span>`;
+                    riskBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 flex items-center justify-center gap-1"><i data-lucide="archive" class="w-3 h-3"></i> Sobrestock</span>`;
                 } else {
                     riskBadge = `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 flex items-center justify-center gap-1"><i data-lucide="check" class="w-3 h-3"></i> Óptimo</span>`;
                 }
 
-                // Row template
                 return `
                     <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition duration-150">
                         <td class="p-3.5 pl-5">
@@ -949,7 +1038,7 @@
                         </td>
                         <td class="p-3.5">
                             <div class="text-slate-800 dark:text-slate-200 font-medium">${item.product}</div>
-                            <span class="text-[10px] text-slate-400">${item.category}</span>
+                            <span class="text-[10px] text-slate-400">${item.sku} • ${item.category}</span>
                         </td>
                         <td class="p-3.5 text-right font-medium text-slate-600 dark:text-slate-300">
                             ${item.demand.toLocaleString()} Kg
@@ -957,15 +1046,26 @@
                         <td class="p-3.5 text-right font-medium ${item.stock < 200 ? 'text-red-600 font-bold' : 'text-slate-600 dark:text-slate-300'}">
                             ${item.stock.toLocaleString()} Kg
                         </td>
+                        <td class="p-3.5 text-right text-slate-500 dark:text-slate-400">
+                            ${item.capCold.toLocaleString()} Kg
+                        </td>
                         <td class="p-3.5 text-right">
-                            <input type="number" value="${item.suggested}" onchange="updateSuggestedVal(${item.id}, this.value)" class="w-20 text-right font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 rounded-lg p-1 text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
-                            <span class="text-[10px] text-slate-400 block">Kg</span>
+                            <div class="flex items-center justify-end gap-1">
+                                <input type="number" value="${item.suggested}" onchange="updateSuggestedVal(${item.id}, this.value)" class="w-20 text-right font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 border ${isOverCap ? 'border-amber-500' : 'border-emerald-300 dark:border-emerald-800'} rounded-lg p-1 text-xs focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            ${isOverCap ? '<span class="text-[9px] text-amber-600 dark:text-amber-400 block font-semibold">⚠️ Excede Cám. Frío</span>' : ''}
+                        </td>
+                        <td class="p-3.5 text-right text-slate-600 dark:text-slate-300">
+                            $${item.priceUSD.toFixed(2)}
+                        </td>
+                        <td class="p-3.5 text-right font-bold text-slate-900 dark:text-white">
+                            $${totalUSD.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
                         </td>
                         <td class="p-3.5 text-center">
                             ${riskBadge}
                         </td>
-                        <td class="p-3.5 text-center">
-                            <span class="font-semibold text-blue-600 dark:text-blue-400">${item.confidence}</span>
+                        <td class="p-3.5 text-center font-semibold text-blue-600 dark:text-blue-400">
+                            ${item.confidence}
                         </td>
                         <td class="p-3.5 text-center pr-5">
                             <div class="flex items-center justify-center gap-1.5">
@@ -987,16 +1087,17 @@
             lucide.createIcons();
         }
 
-        // Inline Quantity Modification
+        // Inline quantity modification
         function updateSuggestedVal(id, newVal) {
             const item = rawOrderData.find(o => o.id === id);
             if (item) {
                 item.suggested = parseFloat(newVal) || 0;
+                renderTable();
                 updateKPIsAndMeters();
             }
         }
 
-        // Actions
+        // Quick row actions
         function approveSingleRow(id) {
             showToast(`Pedido #${id} aprobado exitosamente y enviado a logística.`);
         }
@@ -1014,25 +1115,34 @@
 
         // Update Dynamic KPIs and Semáforo
         function updateKPIsAndMeters() {
-            const totalVol = currentOrders.reduce((acc, curr) => acc + curr.suggested, 0);
-            document.getElementById('kpiSuggestedVol').innerText = `${(totalVol / 1000).toFixed(1)} Ton`;
+            const totalVolKg = currentOrders.reduce((acc, curr) => acc + curr.suggested, 0);
+            const totalValUSD = currentOrders.reduce((acc, curr) => acc + (curr.suggested * curr.priceUSD), 0);
 
-            const quiebreCount = currentOrders.filter(o => o.risk === 'quiebre').length;
-            document.getElementById('kpiStockoutRisk').innerText = `${quiebreCount} Clientes`;
+            document.getElementById('kpiSuggestedVol').innerText = `${(totalVolKg / 1000).toFixed(1)} Ton`;
+            document.getElementById('kpiSuggestedValUSD').innerText = `$${totalValUSD.toLocaleString(undefined, {maximumFractionDigits:0})} USD`;
 
-            const sobreVol = currentOrders.filter(o => o.risk === 'sobreinventario').reduce((acc, curr) => acc + curr.stock, 0);
-            document.getElementById('kpiOverstock').innerText = `${(sobreVol / 1000).toFixed(1)} Ton`;
+            const quiebreItems = currentOrders.filter(o => o.risk === 'quiebre');
+            document.getElementById('kpiStockoutRisk').innerText = `${quiebreItems.length} Clientes`;
+            const revenueAtRisk = quiebreItems.reduce((acc, curr) => acc + (curr.demand * curr.priceUSD), 0);
+            document.getElementById('kpiRevenueAtRisk').innerText = `$${revenueAtRisk.toLocaleString(undefined, {maximumFractionDigits:0})} en riesgo`;
 
-            // Dynamic updates for Stock Gauge Bar
+            const sobreVolKg = currentOrders.filter(o => o.risk === 'sobreinventario').reduce((acc, curr) => acc + curr.stock, 0);
+            document.getElementById('kpiOverstock').innerText = `${(sobreVolKg / 1000).toFixed(1)} Ton`;
+
+            // Gauge bar proportions
             const totalCount = currentOrders.length || 1;
-            const qPct = ((quiebreCount / totalCount) * 100).toFixed(1);
-            const sPct = ((currentOrders.filter(o => o.risk === 'sobreinventario').length / totalCount) * 100).toFixed(1);
+            const qCount = quiebreItems.length;
+            const sCount = currentOrders.filter(o => o.risk === 'sobreinventario').length;
+            const oCount = totalCount - qCount - sCount;
+
+            const qPct = ((qCount / totalCount) * 100).toFixed(1);
+            const sPct = ((sCount / totalCount) * 100).toFixed(1);
             const oPct = (100 - qPct - sPct).toFixed(1);
 
             document.getElementById('barQuiebre').style.width = `${qPct}%`;
             document.getElementById('barOptimo').style.width = `${oPct}%`;
             document.getElementById('barSobre').style.width = `${sPct}%`;
-            document.getElementById('stockBalancePct').innerText = `${oPct}% Cobertura Óptima`;
+            document.getElementById('stockBalancePct').innerText = `${oPct}% Cobertura Saludable`;
         }
 
         // Modal Controls
@@ -1050,11 +1160,11 @@
 
             selectedRowForModal = item;
             document.getElementById('modalDetailClient').innerText = item.client;
-            document.getElementById('modalDetailProduct').innerText = `${item.product} (${item.category})`;
+            document.getElementById('modalDetailProduct').innerText = `${item.product} (${item.sku} • ${item.category})`;
             document.getElementById('modalDetailDemand').innerText = `${item.demand.toLocaleString()} Kg`;
             document.getElementById('modalDetailStock').innerText = `${item.stock.toLocaleString()} Kg`;
-            document.getElementById('modalDetailSuggested').innerText = `${item.suggested.toLocaleString()} Kg`;
-            document.getElementById('modalDetailConfidence').innerText = item.confidence;
+            document.getElementById('modalDetailCap').innerText = `${item.capCold.toLocaleString()} Kg`;
+            document.getElementById('modalDetailSuggested').innerText = `${item.suggested.toLocaleString()} Kg ($${(item.suggested * item.priceUSD).toLocaleString()} USD)`;
             document.getElementById('modalDetailReason').innerText = item.reason;
 
             openModal('modalOrderDetail');
@@ -1067,7 +1177,7 @@
             }
         }
 
-        // Notification Toast Handler
+        // Toast Handler
         function showToast(message) {
             const toast = document.createElement('div');
             toast.className = 'fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 border border-emerald-500/40 animate-bounce';
@@ -1080,11 +1190,12 @@
             }, 3500);
         }
 
-        // Export Functionality
+        // CSV Export mapped to Excel Headers
         function exportToExcel() {
-            let csv = 'ID,Cliente,Tipo,Producto,Categoria,Demanda_Est_Kg,Stock_Act_Kg,Sugerido_IA_Kg,Riesgo,Confianza\n';
+            let csv = 'ID_Pedido,Fecha_Pedido,Nombre_Cliente,Tipo_Cliente,SKU,Nombre_Producto,Categoria_Producto,Cantidad_Solicitada_Kg,Stock_Cliente_Kg,Capacidad_Refrigeracion_Kg,Precio_Unitario_USD,Sugerido_IA_Kg,Monto_Sugerido_USD,Estado_Riesgo\n';
             currentOrders.forEach(o => {
-                csv += `${o.id},"${o.client}","${o.clientType}","${o.product}","${o.category}",${o.demand},${o.stock},${o.suggested},"${o.risk}","${o.confidence}"\n`;
+                const totalVal = o.suggested * o.priceUSD;
+                csv += `${o.id},"2025-03-20","${o.client}","${o.clientType}","${o.sku}","${o.product}","${o.category}",${o.demand},${o.stock},${o.capCold},${o.priceUSD},${o.suggested},${totalVal.toFixed(2)},"${o.risk}"\n`;
             });
 
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1094,7 +1205,7 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            showToast('Reporte de pedidos sugeridos exportado a CSV.');
+            showToast('Reporte exportado exitosamente con estructura de encabezados de Excel.');
         }
     </script>
 </body>
